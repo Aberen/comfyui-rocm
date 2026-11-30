@@ -3,7 +3,7 @@
 # ROCm torch wheel from the PyTorch index. Same torch (2.15.0) as the official
 # rocm/pytorch 10.x base images. RDNA4 (gfx1200) is an official ROCm target —
 # no HSA_OVERRIDE_GFX_VERSION needed.
-FROM python:3.12-slim-noble
+FROM python:3.12-slim
 
 ARG COMFYUI_VERSION=v0.46.4
 
@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         git \
         curl \
         libnuma1 \
-        libglib2.0-0t64 \
+        libglib2.0-0 \
         libgl1 \
     && rm -rf /var/lib/apt/lists/*
 

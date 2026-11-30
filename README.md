@@ -22,7 +22,7 @@ build.sh                       # fallback: manual build+push from a box with Doc
 
 ## Key decisions
 
-- **Base:** slim `python:3.12-slim-noble` + `torch==2.15.0+rocm10.0` from the
+- **Base:** slim `python:3.12-slim` (bookworm) + `torch==2.15.0+rocm10.0` from the
   official PyTorch wheel index. Same torch version as the official `rocm/pytorch`
   base images, but ~half the size — the official 12.5GB base doesn't fit
   GitHub's 14GB runners.
