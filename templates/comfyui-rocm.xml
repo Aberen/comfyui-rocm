@@ -7,6 +7,7 @@
   <MyIP/>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
+  <Group>video</Group>
   <Icon>https://raw.githubusercontent.com/Aberen/comfyui-rocm/main/icon.png</Icon>
   <WebUI>http://[IP]:[PORT:8188]</WebUI>
   <Overview>ComfyUI node-based diffusion UI for AMD Radeon GPUs (ROCm). Tested on 2x Radeon AI PRO R9700 (64GB total VRAM) and works with single cards; ComfyUI-Manager and the multiGPU node are pre-installed. The image is rebuilt by GitHub Actions on every release. Requires /dev/kfd + /dev/dri passthrough with the video group; stop other GPU workloads before running — VRAM is shared.</Overview>
