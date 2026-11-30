@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<Template>
+  <Name>ComfyUI (AMD ROCm)</Name>
+  <Description>ComfyUI node-based diffusion UI for AMD Radeon GPUs (ROCm). Target: 2x Radeon AI PRO R9700 (RDNA4, gfx1200), 64GB total VRAM, multi-GPU mode on by default (COMFYUI_MULTI_GPU). Passes through /dev/kfd and /dev/dri with the video group. VRAM is shared with other GPU workloads: stop them before running this.</Description>
+  <Repository>ghcr.io/aberen/comfyui-rocm:latest</Repository>
+  <Category>Media:</Category>
+  <Icon>https://avatars.githubusercontent.com/u/166579949?v=4</Icon>
+  <WebUI>[:8188]</WebUI>
+  <ExtraParams></ExtraParams>
+  <Port>
+    <Number>8188</Number>
+    <HostPort>8188</HostPort>
+    <HostIP></HostIP>
+    <Description>ComfyUI Web UI / API</Description>
+  </Port>
+  <Env>
+    <Variable>COMFYUI_MULTI_GPU</Variable>
+    <Value>1</Value>
+  </Env>
+  <Env>
+    <Variable>COMFYUI_EXTRA_ARGS</Variable>
+    <Value></Value>
+  </Env>
+  <Mount>
+    <HostPath>/mnt/user/appdata/comfyui</HostPath>
+    <ContainerPath>/config</ContainerPath>
+    <Mode>rw</Mode>
+  </Mount>
+  <Device>
+    <HostPath>/dev/kfd</HostPath>
+    <ContainerPath>/dev/kfd</ContainerPath>
+    <Mode>rw</Mode>
+  </Device>
+  <Device>
+    <HostPath>/dev/dri</HostPath>
+    <ContainerPath>/dev/dri</ContainerPath>
+    <Mode>rw</Mode>
+  </Device>
+  <Privileged>false</Privileged>
+  <Group>video</Group>
+  <ShareMode>local</ShareMode>
+  <Startup>ms</Startup>
+  <Shutdown>ms</Shutdown>
+  <Support>https://github.com/aberen/comfyui-rocm</Support>
+  <ThreadLimit>0</ThreadLimit>
+  <Timeout>60</Timeout>
+  <UUID>5bc9ac92-e43b-4fd7-b738-abd6ba2a68bb</UUID>
+  <Autostart>true</Autostart>
+  <Data></Data>
+  <Notify>false</Notify>
+  <Update>false</Update>
+  <Require></Require>
+  <Fixed>false</Fixed>
+  <Shell>false</Shell>
+  <Wizard>false</Wizard>
+</Template>
