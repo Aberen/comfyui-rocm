@@ -40,8 +40,9 @@ build.sh                       # fallback: manual build+push from a box with Doc
   overflows to the second card when VRAM fills. Pin with `--cuda-device N`
   (COMFYUI_EXTRA_ARGS env var, in the container's Environment Variables) if
   you want one card only. The community multiGPU node (via Manager) gives
-  per-model placement. To keep all models VRAM-resident instead of RAM-staged:
-  `COMFYUI_EXTRA_ARGS=--gpu-only`.
+  per-model placement. The template pre-sets `COMFYUI_EXTRA_ARGS=--gpu-only`
+  (all models stay in VRAM — recommended on 2x 32GB); remove the env var to
+  fall back to automatic RAM-staging.
 
 ## Install (on the Unraid box)
 
