@@ -7,13 +7,12 @@
   <MyIP/>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
-  <Group>video</Group>
   <Icon>https://raw.githubusercontent.com/Aberen/comfyui-rocm/main/icon.png</Icon>
-  <ExtraParams/>
+  <ExtraParams>--device=/dev/kfd --device=/dev/dri --group-add video</ExtraParams>
   <PostArgs/>
   <CPUset/>
   <WebUI>http://[IP]:[PORT:8188]</WebUI>
-  <Overview>ComfyUI node-based diffusion UI for AMD Radeon GPUs (ROCm). Tested on 2x Radeon AI PRO R9700 (64GB total VRAM) and works with single cards; ComfyUI-Manager and the multiGPU node are pre-installed. The image is rebuilt by GitHub Actions on every release. Requires /dev/kfd + /dev/dri passthrough with the video group; stop other GPU workloads before running — VRAM is shared.</Overview>
+  <Overview>ComfyUI node-based diffusion UI for AMD Radeon GPUs (ROCm). Tested on 2x Radeon AI PRO R9700 (64GB total VRAM) and works with single cards; ComfyUI-Manager and the multiGPU node are pre-installed. The image is rebuilt by GitHub Actions on every release. GPU passthrough (/dev/kfd + /dev/dri, video group) is included in the template. Stop other GPU workloads before running — VRAM is shared.</Overview>
   <Support>https://github.com/Aberen/comfyui-rocm/issues</Support>
   <Project>https://github.com/Aberen/comfyui-rocm</Project>
   <Category>AI:</Category>
@@ -28,7 +27,5 @@
   <ReadMe>https://raw.githubusercontent.com/Aberen/comfyui-rocm/main/README.md</ReadMe>
   <Config Name="WebUI" Target="8188" Default="8188" Mode="tcp" Description="ComfyUI Web UI / API port." Type="Port" Display="always" Required="true" Mask="false">8188</Config>
   <Config Name="Appdata" Target="/config" Default="/mnt/user/appdata/comfyui" Mode="rw" Description="ComfyUI data: models, custom nodes, workflows, outputs." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/comfyui</Config>
-  <Config Name="MultiGPU" Target="COMFYUI_MULTI_GPU" Default="1" Description="Multi-GPU mode: uses both cards for models too big for one card. Set 0 to pin to the first card." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
-  <Device><HostPath>/dev/kfd</HostPath><ContainerPath>/dev/kfd</ContainerPath><Mode>rw</Mode></Device>
-  <Device><HostPath>/dev/dri</HostPath><ContainerPath>/dev/dri</ContainerPath><Mode>rw</Mode></Device>
+  <Config Name="MultiGPU" Target="COMFYUI_MULTI_GPU" Default="1" Mode="" Description="Multi-GPU mode: uses both cards for models too big for one card. Set 0 to pin to the first card." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
 </Container>
