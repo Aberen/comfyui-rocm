@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <Container version="2">
-  <Name>ComfyUI (AMD ROCm)</Name>
+  <Name>ComfyUI-ROCm</Name>
   <Repository>ghcr.io/aberen/comfyui-rocm:latest</Repository>
   <Registry>https://github.com/Aberen/comfyui-rocm/pkgs/container/comfyui-rocm</Registry>
   <Network>bridge</Network>
