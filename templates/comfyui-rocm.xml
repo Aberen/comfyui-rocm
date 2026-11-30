@@ -12,7 +12,7 @@
   <PostArgs/>
   <CPUset/>
   <WebUI>http://[IP]:[PORT:8188]</WebUI>
-  <Overview>ComfyUI node-based diffusion UI for AMD Radeon GPUs (ROCm). Tested on 2x Radeon AI PRO R9700 (64GB total VRAM) and works with single cards; ComfyUI-Manager and the multiGPU node are pre-installed. The image is rebuilt by GitHub Actions on every release. GPU passthrough (/dev/kfd + /dev/dri, video group) is included in the template. Stop other GPU workloads before running — VRAM is shared.</Overview>
+  <Overview>ComfyUI node-based diffusion UI for AMD Radeon GPUs (ROCm). Tested on 2x Radeon AI PRO R9700 (64GB total VRAM) and works with single cards; ComfyUI-Manager is pre-installed. The image is rebuilt by GitHub Actions on every release. GPU passthrough (/dev/kfd + /dev/dri, video group) is included in the template. Stop other GPU workloads before running — VRAM is shared.</Overview>
   <Support>https://github.com/Aberen/comfyui-rocm/issues</Support>
   <Project>https://github.com/Aberen/comfyui-rocm</Project>
   <Category>AI:</Category>

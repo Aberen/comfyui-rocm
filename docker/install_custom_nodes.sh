@@ -1,8 +1,7 @@
 #!/bin/bash
 # Bootstrap the persistent custom nodes in /config/custom_nodes.
-# Anything beyond this lives in ComfyUI-Manager at runtime.
-set -euo pipefail
-
+# NON-FATAL BY DESIGN: a dead node repo or network hiccup must never take
+# ComfyUI down — the user can install the node later via ComfyUI-Manager.
 NODES_DIR="/config/custom_nodes"
 mkdir -p "${NODES_DIR}"
 
@@ -12,15 +11,22 @@ install_node() {
         return 0
     fi
     echo "[nodes] cloning ${name} <- ${url}"
-    git clone --depth 1 "${url}" "${NODES_DIR}/${name}"
-    if [ -f "${NODES_DIR}/${name}/requirements.txt" ]; then
-        pip install --no-cache-dir -r "${NODES_DIR}/${name}/requirements.txt"
+    if git clone --depth 1 "${url}" "${NODES_DIR}/${name}" 2>/dev/null; then
+        if [ -f "${NODES_DIR}/${name}/requirements.txt" ]; then
+            pip install --no-cache-dir -r "${NODES_DIR}/${name}/requirements.txt" \
+                || echo "[nodes] WARNING: ${name} deps failed to install"
+        fi
+    else
+        rm -rf "${NODES_DIR}/${name}"
+        echo "[nodes] WARNING: could not clone ${name} — install it later via ComfyUI-Manager"
     fi
+    return 0
 }
 
-# Workflow manager (install/update/remove nodes from the UI)
+# Baked-in node: Manager only.
+# The community multiGPU node (pollockjj/ComfyUI-MultiGPU) is archived, and its
+# ROCm fork (Zakhrov) requires an experimental out-of-tree backend — not safe
+# to bake in. Install it via Manager if you need per-model GPU placement.
 install_node https://github.com/Comfy-Org/ComfyUI-Manager comfyui-manager
-# Explicit per-model GPU placement for multi-GPU rigs
-install_node https://github.com/pythongosssss/comfyui-multiple-gpu comfyui-multiple-gpu
 
 echo "[nodes] custom nodes ready"

@@ -9,7 +9,7 @@ single-card AMD setups work too.
 ```
 Dockerfile                     # python 3.12 + ROCm torch 2.15.0 wheel + ComfyUI v0.46.4 (pinned)
 docker/entrypoint.sh           # seeds /config on first boot, multi-gpu flag, extra args
-docker/install_custom_nodes.sh # bootstrap: ComfyUI-Manager + multiGPU node
+docker/install_custom_nodes.sh # bootstrap ComfyUI-Manager (non-fatal)
 template.xml                   # Unraid template (paste raw URL into Add New Container)
 .github/workflows/build.yml    # Actions: build + push on every push to main
 build.sh                       # fallback: manual build+push from a box with Docker
@@ -28,9 +28,12 @@ build.sh                       # fallback: manual build+push from a box with Doc
 - **Persistence:** `/mnt/user/appdata/comfyui` → `/config` (models, nodes,
   workflows, output). First boot seeds it from the image; after that the image
   is ignored, so custom-node and workflow state survives image rebuilds.
-- **Custom nodes baked in:** ComfyUI-Manager (node management from the UI) and
-  comfyui-multiple-gpu (explicit per-model GPU placement). Everything else:
-  install via Manager — it lives in /config.
+- **Custom nodes baked in:** ComfyUI-Manager (node management from the UI).
+  Node installation is non-fatal — a dead third-party repo can never take the
+  app down. The community multiGPU node's upstream is archived and its ROCm
+  fork needs an experimental backend, so it is NOT baked in — install it via
+  Manager if you want per-model GPU placement. Everything else: Manager, and
+  it lives in /config, so it survives image rebuilds.
 - **GPU passthrough:** `/dev/kfd` + `/dev/dri` + `video` group. Non-privileged.
 - **Multi-GPU:** `--multi-gpu` on by default (`COMFYUI_MULTI_GPU=1`) so both
   32GB cards get used for models too big for one card; set the env to `0` to
