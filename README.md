@@ -8,9 +8,9 @@ single-card AMD setups work too.
 
 ```
 Dockerfile                     # python 3.12 + ROCm torch 2.15.0 wheel + ComfyUI v0.46.4 (pinned)
-docker/entrypoint.sh           # seeds /config on first boot, multi-gpu flag, extra args
+docker/entrypoint.sh             # seed /config on first boot, extra-args passthrough
 docker/install_custom_nodes.sh # bootstrap ComfyUI-Manager (non-fatal)
-template.xml                   # Unraid template (paste raw URL into Add New Container)
+templates/comfyui-rocm.xml       # Unraid v2 template (import into templates-user)
 .github/workflows/build.yml    # Actions: build + push on every push to main
 build.sh                       # fallback: manual build+push from a box with Docker
 ```
@@ -35,20 +35,27 @@ build.sh                       # fallback: manual build+push from a box with Doc
   Manager if you want per-model GPU placement. Everything else: Manager, and
   it lives in /config, so it survives image rebuilds.
 - **GPU passthrough:** `/dev/kfd` + `/dev/dri` + `video` group. Non-privileged.
-- **Multi-GPU:** `--multi-gpu` on by default (`COMFYUI_MULTI_GPU=1`) so both
-  32GB cards get used for models too big for one card; set the env to `0` to
-  pin everything to card 0. On a single card the flag is a no-op. The
-  multiGPU node gives per-model control.
+- **Multi-GPU:** no flag needed — ComfyUI v0.46.4 has no `--multi-gpu` flag;
+  it sees every passed-through card automatically and its memory manager
+  overflows to the second card when VRAM fills. Pin with `--cuda-device N`
+  (Extra Args field) if you want one card only. The community multiGPU node
+  (via Manager) gives per-model placement.
 
 ## Install (on the Unraid box)
 
-No build step — the image is on GHCR. In the Unraid UI:
+No build step — the image is on GHCR. On the Unraid box:
 
-1. Docker → Add New Container → paste the template URL into the Repository field:
+1. Install the template once (Unraid terminal):
+   ```bash
+   curl -o /boot/config/plugins/dockerMan/templates-user/comfyui-rocm.xml \
+     https://raw.githubusercontent.com/Aberen/comfyui-rocm/main/templates/comfyui-rocm.xml
    ```
-   https://raw.githubusercontent.com/Aberen/comfyui-rocm/main/template.xml
-   ```
-2. Start the container (after stopping other GPU workloads — see below).
+2. Docker → Add New Container → Template → **ComfyUI-ROCm** → Add.
+   The Repository field is the image (`ghcr.io/aberen/comfyui-rocm:latest`) —
+   never a URL. In advanced view the template carries the `/dev/kfd` +
+   `/dev/dri` devices and the `video` group; if your Unraid build strips
+   device entries at install, add them to the container after creating it.
+3. Start the container (after stopping other GPU workloads — see below).
 
 Fallback (if you ever need to build it yourself): `git clone` the repo on a box
 with Docker, `export GH_TOKEN=...`, `./build.sh`.
@@ -64,8 +71,8 @@ VRAM is shared with everything else running on the GPUs.**
    docker exec -it <container> python -c "import torch; print(torch.cuda.device_count()); [print(torch.cuda.get_device_name(i)) for i in range(torch.cuda.device_count())]"
    ```
    Expected: `2` and two `R9700`-family names.
-3. Open `http://<unraid-host>:8188` — check "ComfyUI-Manager" and "MultiGPU"
-   appear under the Manager menu / node list.
+3. Open `http://<unraid-host>:8188` — check "ComfyUI-Manager" appears under
+   the Manager menu / node list.
 4. Put a checkpoint in `/mnt/user/appdata/comfyui/models/checkpoints`
    (e.g. SDXL or FLUX dev) and run a small test workflow.
 5. Watch `docker logs -f <container>` for ROCm errors; confirm the job actually
@@ -87,8 +94,9 @@ VRAM is shared with everything else running on the GPUs.**
   existing GPU containers use).
 - **OOM at load time with other GPU workloads running:** expected — stop them
   before using ComfyUI (shared 64GB).
-- **Second card not used:** that's normal for models that fit in 32GB. Use
-  `--multi-gpu` (default) or the multiGPU node to pin large models across cards.
+- **Second card not used:** normal for models that fit in 32GB — ComfyUI
+  overflows to card 2 automatically when card 1 fills. For explicit per-model
+  placement, install the community multiGPU node via Manager.
 - **Manager/node dependency break after core update:** Manager → reinstall,
   deps live in /config so a fresh clone+install usually fixes it.
 - **Custom node needs a ROCm wheel not on the pip index:** rare; install it in

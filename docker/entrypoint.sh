@@ -5,7 +5,6 @@ set -euo pipefail
 CONFIG_DIR="/config"
 APP_DIR="/opt/ComfyUI"
 PORT="${COMFYUI_PORT:-8188}"
-MULTI_GPU="${COMFYUI_MULTI_GPU:-1}"
 
 # First boot: seed the persistent /config from the baked-in ComfyUI.
 if [ ! -f "${CONFIG_DIR}/main.py" ]; then
@@ -16,12 +15,11 @@ fi
 # Custom nodes are idempotent: cloned only when missing.
 bash /opt/install_custom_nodes.sh
 
-MULTI_GPU_ARGS=()
-[ "$MULTI_GPU" = "1" ] && MULTI_GPU_ARGS+=(--multi-gpu)
-
-echo "[entrypoint] starting ComfyUI on 0.0.0.0:${PORT} (COMFYUI_MULTI_GPU=${MULTI_GPU})"
+echo "[entrypoint] starting ComfyUI on 0.0.0.0:${PORT}"
+# No GPU flags by default: ComfyUI (v0.46.4 has no --multi-gpu flag) sees every
+# passed-through card and its memory manager spreads models across them.
+# Pass flags via COMFYUI_EXTRA_ARGS, e.g. "--cuda-device 1" to pin to one card.
 exec python "${CONFIG_DIR}/main.py" \
     --listen 0.0.0.0 \
     --port "${PORT}" \
-    ${MULTI_GPU_ARGS[@]+"${MULTI_GPU_ARGS[@]}"} \
     ${COMFYUI_EXTRA_ARGS:-}

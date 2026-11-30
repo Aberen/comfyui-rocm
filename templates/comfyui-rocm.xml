@@ -27,5 +27,5 @@
   <ReadMe>https://raw.githubusercontent.com/Aberen/comfyui-rocm/main/README.md</ReadMe>
   <Config Name="WebUI" Target="8188" Default="8188" Mode="tcp" Description="ComfyUI Web UI / API port." Type="Port" Display="always" Required="true" Mask="false">8188</Config>
   <Config Name="Appdata" Target="/config" Default="/mnt/user/appdata/comfyui" Mode="rw" Description="ComfyUI data: models, custom nodes, workflows, outputs." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/comfyui</Config>
-  <Config Name="MultiGPU" Target="COMFYUI_MULTI_GPU" Default="1" Mode="" Description="Multi-GPU mode: uses both cards for models too big for one card. Set 0 to pin to the first card." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
+  <Config Name="Extra Args" Target="COMFYUI_EXTRA_ARGS" Default="" Mode="" Description="Extra ComfyUI main.py flags. Empty = both cards visible, automatic memory management. Examples: --cuda-device 1 (pin to one card), --highvram." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 </Container>

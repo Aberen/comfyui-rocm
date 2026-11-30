@@ -35,8 +35,9 @@ COPY docker/entrypoint.sh /entrypoint.sh
 COPY docker/install_custom_nodes.sh /opt/install_custom_nodes.sh
 RUN chmod +x /entrypoint.sh /opt/install_custom_nodes.sh
 
-ENV COMFYUI_PORT=8188 \
-    COMFYUI_MULTI_GPU=1
+# ComfyUI port. Multi-card: ComfyUI sees every passed-through GPU automatically
+# (no flag needed in v0.46.4); use COMFYUI_EXTRA_ARGS for --cuda-device etc.
+ENV COMFYUI_PORT=8188
 
 EXPOSE 8188
 HEALTHCHECK --interval=60s --timeout=10s --start-period=180s \
