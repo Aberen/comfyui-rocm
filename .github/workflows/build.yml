@@ -3,6 +3,11 @@ name: Build & push image
 on:
   push:
     branches: [main]
+    # Only rebuild when image content changes (docs/template pushes are no-ops).
+    paths:
+      - Dockerfile
+      - docker/**
+      - .github/workflows/build.yml
   workflow_dispatch:
 
 # Public repo + GITHUB_TOKEN => GHCR package is public by default,

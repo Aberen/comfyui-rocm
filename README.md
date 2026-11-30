@@ -38,8 +38,10 @@ build.sh                       # fallback: manual build+push from a box with Doc
 - **Multi-GPU:** no flag needed — ComfyUI v0.46.4 has no `--multi-gpu` flag;
   it sees every passed-through card automatically and its memory manager
   overflows to the second card when VRAM fills. Pin with `--cuda-device N`
-  (Extra Args field) if you want one card only. The community multiGPU node
-  (via Manager) gives per-model placement.
+  (COMFYUI_EXTRA_ARGS env var, in the container's Environment Variables) if
+  you want one card only. The community multiGPU node (via Manager) gives
+  per-model placement. To keep all models VRAM-resident instead of RAM-staged:
+  `COMFYUI_EXTRA_ARGS=--gpu-only`.
 
 ## Install (on the Unraid box)
 
