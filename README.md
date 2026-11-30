@@ -1,7 +1,8 @@
 # ComfyUI Unraid App (AMD ROCm, 2x R9700)
 
-Unraid container + template for ComfyUI on AMD Radeon GPUs. Target hardware:
-2x Radeon AI PRO R9700 (RDNA4 / gfx1200, 32GB each, 64GB total).
+Unraid container + template for ComfyUI on AMD Radeon GPUs. Tested on
+2x Radeon AI PRO R9700 (RDNA4 / gfx1200, 32GB each, 64GB total);
+single-card AMD setups work too.
 
 Repo: https://github.com/Aberen/comfyui-rocm
 
@@ -39,7 +40,8 @@ build.sh                       # fallback: manual build+push from a box with Doc
 - **GPU passthrough:** `/dev/kfd` + `/dev/dri` + `video` group. Non-privileged.
 - **Multi-GPU:** `--multi-gpu` on by default (`COMFYUI_MULTI_GPU=1`) so both
   32GB cards get used for models too big for one card; set the env to `0` to
-  pin everything to card 0. The multiGPU node gives per-model control.
+  pin everything to card 0. On a single card the flag is a no-op. The
+  multiGPU node gives per-model control.
 
 ## Install (on the Unraid box)
 

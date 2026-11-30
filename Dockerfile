@@ -1,4 +1,4 @@
-# ComfyUI for AMD ROCm GPUs (RDNA3/RDNA4 — target: 2x Radeon AI PRO R9700)
+# ComfyUI for AMD ROCm GPUs (RDNA3/RDNA4 — tested on 2x R9700; single cards work too)
 # Slim build so it fits GitHub Actions runners (14GB disk): python base + official
 # ROCm torch wheel from the PyTorch index. Same torch (2.15.0) as the official
 # rocm/pytorch 10.x base images. RDNA4 (gfx1200) is an official ROCm target —
