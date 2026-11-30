@@ -4,12 +4,6 @@ Unraid container + template for ComfyUI on AMD Radeon GPUs. Tested on
 2x Radeon AI PRO R9700 (RDNA4 / gfx1200, 32GB each, 64GB total);
 single-card AMD setups work too.
 
-Repo: https://github.com/Aberen/comfyui-rocm
-
-**GitHub builds the image.** Push to `main` → GitHub Actions builds and pushes
-`ghcr.io/aberen/comfyui-rocm:latest` (public, pulled anonymously by Unraid).
-The Unraid box only pulls — no Docker build or token needed there.
-
 ## Layout
 
 ```
@@ -97,22 +91,3 @@ VRAM is shared with everything else running on the GPUs.**
 - **Custom node needs a ROCm wheel not on the pip index:** rare; install it in
   the container via Manager, or add it to `docker/install_custom_nodes.sh` and
   bump the image.
-
-## Community Apps listing
-
-Submitted via the Community Apps portal (the old `unraid/community-apps` repo
-is gone — submissions are now a public-repo-based flow):
-
-1. Repo is portal-ready: `LICENSE` (MIT), `ca_profile.xml` at root, official
-   ComfyUI icons (`icon.svg`, `icon.png`), v2 template in
-   `templates/comfyui-rocm.xml` with `TemplateURL`, category `AI:`,
-   `MinVer`/`MaxVer`, and `/dev/kfd` + `/dev/dri` device entries.
-2. Submit at https://ca.unraid.net/submit → point it at
-   `github.com/Aberen/comfyui-rocm` → run Validate and Scan → listing preview →
-   review → published in the next catalog build.
-3. If Validate/Scan objects to the legacy `<Device>` entries (v2 templates
-   may strip them), the fallback is documented in the template's Overview:
-   user adds `/dev/kfd` + `/dev/dri` + video group in the Unraid UI after
-   creating the container.
-4. Ongoing: keep the image updated (Actions rebuilds on push), answer support
-   in GitHub issues, label betas.
