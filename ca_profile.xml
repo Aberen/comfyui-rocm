@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>
+    ComfyUI for AMD Radeon GPUs (ROCm) — node-based image and video generation. This repository ships one app: ComfyUI tuned for multi-GPU AMD setups (target: 2x Radeon AI PRO R9700, 64GB total VRAM), with ComfyUI-Manager and the multiGPU node pre-installed. The Docker image is rebuilt automatically by GitHub Actions on every push. Support: GitHub issues at https://github.com/Aberen/comfyui-rocm/issues
+  </Profile>
+  <Icon>https://raw.githubusercontent.com/Aberen/comfyui-rocm/main/icon.svg</Icon>
+  <WebPage>https://github.com/Aberen/comfyui-rocm</WebPage>
+  <Forum>https://github.com/Aberen/comfyui-rocm/issues</Forum>
+</CommunityApplications>

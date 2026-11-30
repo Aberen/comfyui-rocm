@@ -96,11 +96,21 @@ VRAM is shared with everything else running on the GPUs.**
   the container via Manager, or add it to `docker/install_custom_nodes.sh` and
   bump the image.
 
-## Community Apps listing (after verification)
+## Community Apps listing
 
-PR to `unraid/community-apps`:
-1. Swap the icon for a proper 256x256 ComfyUI logo (currently the Comfy-Org
-   GitHub avatar).
-2. Add the template to their `templates/` tree (alphabetical) + the icon asset.
-3. Keep `Repository` pointing at `ghcr.io/aberen/comfyui-rocm:latest` (must
-   stay public for CA users — it is, by default).
+Submitted via the Community Apps portal (the old `unraid/community-apps` repo
+is gone — submissions are now a public-repo-based flow):
+
+1. Repo is portal-ready: `LICENSE` (MIT), `ca_profile.xml` at root, official
+   ComfyUI icons (`icon.svg`, `icon.png`), v2 template in
+   `templates/comfyui-rocm.xml` with `TemplateURL`, category `AI:`,
+   `MinVer`/`MaxVer`, and `/dev/kfd` + `/dev/dri` device entries.
+2. Submit at https://ca.unraid.net/submit → point it at
+   `github.com/Aberen/comfyui-rocm` → run Validate and Scan → listing preview →
+   review → published in the next catalog build.
+3. If Validate/Scan objects to the legacy `<Device>` entries (v2 templates
+   may strip them), the fallback is documented in the template's Overview:
+   user adds `/dev/kfd` + `/dev/dri` + video group in the Unraid UI after
+   creating the container.
+4. Ongoing: keep the image updated (Actions rebuilds on push), answer support
+   in GitHub issues, label betas.
