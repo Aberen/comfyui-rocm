@@ -38,11 +38,12 @@ build.sh                       # fallback: manual build+push from a box with Doc
 - **Multi-GPU:** no flag needed — ComfyUI v0.46.4 has no `--multi-gpu` flag;
   it sees every passed-through card automatically and its memory manager
   overflows to the second card when VRAM fills. Pin with `--cuda-device N`
-  (COMFYUI_EXTRA_ARGS env var, in the container's Environment Variables) if
-  you want one card only. The community multiGPU node (via Manager) gives
-  per-model placement. The template pre-sets `COMFYUI_EXTRA_ARGS=--gpu-only`
-  (all models stay in VRAM — recommended on 2x 32GB); remove the env var to
-  fall back to automatic RAM-staging.
+  (COMFYUI_EXTRA_ARGS env var) if you want one card only. The community
+  multiGPU node (via Manager) gives per-model placement.
+- **VRAM mode:** the image defaults to `--highvram --disable-mmap` (models
+  stay VRAM-resident; no safetensors mmap churn). COMFYUI_EXTRA_ARGS *replaces*
+  the default entirely — the VRAM-mode flags are mutually exclusive, so set
+  the full flag list you want (e.g. `--lowvram`).
 
 ## Install (on the Unraid box)
 

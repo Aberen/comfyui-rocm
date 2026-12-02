@@ -15,11 +15,14 @@ fi
 # Custom nodes are idempotent: cloned only when missing.
 bash /opt/install_custom_nodes.sh
 
-echo "[entrypoint] starting ComfyUI on 0.0.0.0:${PORT}"
-# No GPU flags by default: ComfyUI (v0.46.4 has no --multi-gpu flag) sees every
-# passed-through card and its memory manager spreads models across them.
-# Pass flags via COMFYUI_EXTRA_ARGS, e.g. "--cuda-device 1" to pin to one card.
+# Default VRAM flags (v0.46.4): keep models VRAM-resident, no safetensors mmap
+# page-cache churn. COMFYUI_EXTRA_ARGS (if set) REPLACES these entirely — the
+# VRAM-mode flags are a mutually exclusive group, so we never append to them.
+DEFAULT_ARGS="--highvram --disable-mmap"
+MAIN_ARGS="${COMFYUI_EXTRA_ARGS:-${DEFAULT_ARGS}}"
+
+echo "[entrypoint] starting ComfyUI on 0.0.0.0:${PORT} (args: ${MAIN_ARGS:-<none>})"
 exec python "${CONFIG_DIR}/main.py" \
     --listen 0.0.0.0 \
     --port "${PORT}" \
-    ${COMFYUI_EXTRA_ARGS:-}
+    ${MAIN_ARGS}

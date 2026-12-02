@@ -35,8 +35,8 @@ COPY docker/entrypoint.sh /entrypoint.sh
 COPY docker/install_custom_nodes.sh /opt/install_custom_nodes.sh
 RUN chmod +x /entrypoint.sh /opt/install_custom_nodes.sh
 
-# ComfyUI port. Multi-card: ComfyUI sees every passed-through GPU automatically
-# (no flag needed in v0.46.4); use COMFYUI_EXTRA_ARGS for --cuda-device etc.
+# ComfyUI port. VRAM mode is set by the entrypoint (--highvram --disable-mmap);
+# override the whole flag set with COMFYUI_EXTRA_ARGS (e.g. "--cuda-device 1").
 ENV COMFYUI_PORT=8188
 
 EXPOSE 8188
