@@ -25,6 +25,7 @@
   <License>GPLv3</License>
   <TemplateURL>https://raw.githubusercontent.com/Aberen/comfyui-rocm/main/templates/comfyui-rocm.xml</TemplateURL>
   <ReadMe>https://raw.githubusercontent.com/Aberen/comfyui-rocm/main/README.md</ReadMe>
+  <Changes>v1.0.0 — ComfyUI v0.46.4 + torch 2.15.0 (ROCm 10.0) on python 3.12. Default VRAM mode --highvram --disable-mmap (models stay VRAM-resident). The Extra Args field (COMFYUI_EXTRA_ARGS) replaces the default flag set entirely. ComfyUI-Manager pre-installed. Tested on 2x Radeon AI PRO R9700 (64GB); single-card setups work too.</Changes>
   <Config Name="WebUI" Target="8188" Default="8188" Mode="tcp" Description="ComfyUI Web UI / API port." Type="Port" Display="always" Required="true" Mask="false">8188</Config>
   <Config Name="Appdata" Target="/config" Default="/mnt/user/appdata/comfyui" Mode="rw" Description="ComfyUI data: models, custom nodes, workflows, output." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/comfyui</Config>
   <Config Name="Extra Args" Target="COMFYUI_EXTRA_ARGS" Default="--highvram --disable-mmap" Mode="" Description="ComfyUI main.py flags — replaces the image default when set. Default keeps models VRAM-resident. Examples: --gpu-only, --lowvram, --cuda-device 1 (pin one card)." Type="Variable" Display="advanced" Required="false" Mask="false">--highvram --disable-mmap</Config>
